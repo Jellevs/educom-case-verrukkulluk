@@ -9,7 +9,7 @@ require_once("lib/recipe_line.php");
 
 /// INIT
 $db = new database();
-$ingredient = new ingredient($db->getConnection());
+$ingredient = new Ingredient($db->getConnection());
 $user = new User($db->getConnection());
 $kitchen_type = new KitchenType($db->getConnection());
 $recipe_line = new RecipeLine($db->getConnection());
@@ -23,7 +23,7 @@ $recipe_line = $recipe_line->selectRecipeLine(1);
 
 
 /// RETURN
-var_dump($data);
-var_dump($user);
-var_dump($kitchen_type);
+// var_dump($data);
+// var_dump($user);
+// var_dump($kitchen_type);
 var_dump($recipe_line);

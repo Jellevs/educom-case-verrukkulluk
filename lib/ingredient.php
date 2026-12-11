@@ -1,14 +1,14 @@
 <?php
 
-class ingredient {
+class Ingredient {
 
-    private $connection;
+    private mysqli $connection;
 
-    public function __construct($connection) {
+    public function __construct(mysqli $connection) {
         $this->connection = $connection;
     }
   
-    public function selectIngredient($ingredient_id) {
+    public function selectIngredient(int $ingredient_id) {
 
         $sql = "select * from ingredient where id = $ingredient_id";
         

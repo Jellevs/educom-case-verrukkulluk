@@ -8,7 +8,7 @@ define("HOST", "localhost");
 
 class database {
 
-    private $connection;
+    private mysqli $connection;
 
     public function __construct() {
        $this->connection = mysqli_connect(HOST,                                          

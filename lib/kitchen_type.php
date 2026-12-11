@@ -2,13 +2,13 @@
 
 class KitchenType {
 
-    private $connection;
+    private mysqli $connection;
 
-    public function __construct($connection) {
+    public function __construct(mysqli $connection) {
         $this->connection = $connection;
     }
 
-    public function selectKitchenType($kitchen_type) {
+    public function selectKitchenType(int $kitchen_type) {
 
         $sql = "select * from kitchen_type where id = $kitchen_type";
 
