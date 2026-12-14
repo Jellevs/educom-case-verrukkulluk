@@ -12,6 +12,35 @@ class Recipe {
         $this->connection = $connection;
     }
 
+    public function selectRecipe(int $dish_id = null, int $user_id = null) {
+        $sql = "select * from dish";
+
+        if ($dish_id != null) {
+            $sql .= " where id = $dish_id";
+        }
+
+        $result = mysqli_query($this->connection, $sql);
+        $dishes = mysqli_fetch_all($result, MYSQLI_ASSOC);
+
+        foreach ($dishes as $key=>$dish) {
+            $dishes[$key]["author"] =$this->selectUser($dish["user_id"]);
+            $dishes[$key]["recipe_line"] = $this->selectRecipeLine($dish["id"]);
+            $dishes[$key]["calories"] = $this->calcCalories($dish["id"]);
+            $dishes[$key]["price"] = $this->calcPrice($dish["id"]);
+            $dishes[$key]["rating"] = $this->selectRating($dish["id"]);
+            $dishes[$key]["steps"] = $this->selectSteps($dish["id"]);
+            $dishes[$key]["remarks"] = $this->selectRemarks($dish["id"]);
+            $dishes[$key]["kitchen"] = $this->selectKitchen($dish["kitchen_id"]);
+            $dishes[$key]["type"] = $this->selectType($dish["type_id"]);
+
+            if ($user_id != null) {
+                $dishes[$key]["favorite"] = $this->determineFavorite($dish["id"], $user_id);
+            }
+         }
+        
+        return $dishes;
+    }
+
     public function selectUser(int $user_id){
         $user = new User($this->connection);
         $user = $user->selectUser($user_id);
@@ -73,7 +102,12 @@ class Recipe {
             $votes += 1;
         }
 
-        $avg_rating = $total / $votes;
+        if ($votes > 0) {
+            $avg_rating = $total / $votes;
+        } else {
+            $avg_rating = 0;
+        }
+
         return $avg_rating;
     }
 
