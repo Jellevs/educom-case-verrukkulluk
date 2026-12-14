@@ -20,7 +20,13 @@ class DishInfo {
         $user = new User($this->connection);
 
         foreach ($dish_infos as $key=>$dish_info) {
-            if ($record_type == "O" || $record_type == "F") {
+            if ($record_type == "O") {
+                if ($dish_info["user_id"] != null) {
+                    $dish_infos[$key]["user"] = $user->selectUser($dish_info["user_id"]);
+                }
+            }
+
+            if ($record_type == "F") {
                 $dish_infos[$key]["user"] = $user->selectUser($dish_info["user_id"]);
             }
         }
