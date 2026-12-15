@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 10, 2026 at 03:37 PM
+-- Generation Time: Dec 15, 2026 at 10:24 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -91,6 +91,19 @@ INSERT INTO `dish_info` (`id`, `record_type`, `dish_id`, `user_id`, `date`, `num
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `groceries`
+--
+
+CREATE TABLE `groceries` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `ingredient_id` int(11) NOT NULL,
+  `amount` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `ingredient`
 --
 
@@ -100,19 +113,20 @@ CREATE TABLE `ingredient` (
   `description` text NOT NULL,
   `price` decimal(8,2) NOT NULL,
   `unit` varchar(10) NOT NULL,
-  `packaging` int(11) NOT NULL
+  `packaging` int(11) NOT NULL,
+  `calories` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `ingredient`
 --
 
-INSERT INTO `ingredient` (`id`, `name`, `description`, `price`, `unit`, `packaging`) VALUES
-(1, 'Spaghetti', 'Pasta 500g', 1.49, 'gram', 500),
-(2, 'Tomatoes', 'Fresh tomatoes', 2.19, 'gram', 500),
-(3, 'Cheese', 'Grated cheese', 2.99, 'gram', 200),
-(4, 'Potatoes', 'Floury potatoes', 1.99, 'kilo', 1),
-(5, 'Rice', 'Basmati rice', 2.49, 'gram', 500);
+INSERT INTO `ingredient` (`id`, `name`, `description`, `price`, `unit`, `packaging`, `calories`) VALUES
+(1, 'Spaghetti', 'Pasta 500g', 1.49, 'gram', 500, 1750),
+(2, 'Tomatoes', 'Fresh tomatoes', 2.19, 'gram', 500, 90),
+(3, 'Cheese', 'Grated cheese', 2.99, 'gram', 200, 700),
+(4, 'Potatoes', 'Floury potatoes', 1.99, 'kilo', 1, 770),
+(5, 'Rice', 'Basmati rice', 2.49, 'gram', 500, 1800);
 
 -- --------------------------------------------------------
 
@@ -209,6 +223,14 @@ ALTER TABLE `dish_info`
   ADD KEY `fk_dishinfo_dish` (`dish_id`);
 
 --
+-- Indexes for table `groceries`
+--
+ALTER TABLE `groceries`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uk_groceries_user_ingredient` (`user_id`,`ingredient_id`),
+  ADD KEY `fk_groceries_ingredient` (`ingredient_id`);
+
+--
 -- Indexes for table `ingredient`
 --
 ALTER TABLE `ingredient`
@@ -253,6 +275,12 @@ ALTER TABLE `dish_info`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
+-- AUTO_INCREMENT for table `groceries`
+--
+ALTER TABLE `groceries`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `ingredient`
 --
 ALTER TABLE `ingredient`
@@ -293,6 +321,13 @@ ALTER TABLE `dish`
 --
 ALTER TABLE `dish_info`
   ADD CONSTRAINT `fk_dishinfo_dish` FOREIGN KEY (`dish_id`) REFERENCES `dish` (`id`);
+
+--
+-- Constraints for table `groceries`
+--
+ALTER TABLE `groceries`
+  ADD CONSTRAINT `fk_groceries_ingredient` FOREIGN KEY (`ingredient_id`) REFERENCES `ingredient` (`id`),
+  ADD CONSTRAINT `fk_groceries_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
 
 --
 -- Constraints for table `recipe_line`

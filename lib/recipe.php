@@ -3,13 +3,27 @@
 include_once("user.php");
 include_once("recipe_line.php");
 include_once("dish_info.php");
-
+include_once("kitchen_type.php");
 
 class Recipe {
     private mysqli $connection;
+    private RecipeLine $recipe_line;
+    private User $user;
+    private DishInfo $dish_info;
+    private KitchenType $kitchen_type;
 
-    public function __construct(mysqli $connection) {
+    public function __construct(
+            mysqli $connection, 
+            RecipeLine $recipe_line, 
+            User $user, 
+            DishInfo $dish_info,
+            KitchenType $kitchen_type,
+            ) {
         $this->connection = $connection;
+        $this->recipe_line = $recipe_line;
+        $this->user = $user;
+        $this->dish_info = $dish_info;
+        $this->kitchen_type = $kitchen_type;
     }
 
     public function selectRecipe(int $dish_id = null, int $user_id = null) {
@@ -42,14 +56,12 @@ class Recipe {
     }
 
     public function selectUser(int $user_id){
-        $user = new User($this->connection);
-        $user = $user->selectUser($user_id);
+        $user = $this->user->selectUser($user_id);
         return $user;
     }
 
     public function selectRecipeLine(int $dish_id) {
-        $recipe_line = new RecipeLine($this->connection);
-        $recipe_line = $recipe_line->selectRecipeLine($dish_id);
+        $recipe_line = $this->recipe_line->selectRecipeLine($dish_id);
         return $recipe_line;
     }
 
@@ -92,8 +104,7 @@ class Recipe {
     }
 
     public function selectRating(int $dish_id) {
-        $dish_info = new DishInfo($this->connection);
-        $dish_info = $dish_info->selectDishInfo($dish_id, "W");
+        $dish_info = $this->dish_info->selectDishInfo($dish_id, "W");
 
         $total = 0;
         $votes = 0;
@@ -112,8 +123,7 @@ class Recipe {
     }
 
     public function selectSteps(int $dish_id) {
-        $dish_info = new DishInfo($this->connection);
-        $dish_info = $dish_info->selectDishInfo($dish_id, "B");
+        $dish_info = $this->dish_info->selectDishInfo($dish_id, "B");
 
         $steps = [];
 
@@ -125,8 +135,7 @@ class Recipe {
     }
 
     public function selectRemarks(int $dish_id) {
-        $dish_info = new DishInfo($this->connection);
-        $dish_info = $dish_info->selectDishInfo($dish_id, "O");
+        $dish_info = $this->dish_info->selectDishInfo($dish_id, "O");
 
         $remarks = [];
 
@@ -139,23 +148,20 @@ class Recipe {
     }
 
     public function selectKitchen(int $kitchen_type) {
-        $kitchen = new KitchenType($this->connection);
-        $kitchen = $kitchen->selectKitchenType($kitchen_type);
+        $kitchen = $this->kitchen_type->selectKitchenType($kitchen_type);
         return $kitchen;  
     }
 
     public function selectType(int $kitchen_type) {
-        $type = new KitchenType($this->connection);
-        $type = $type->selectKitchenType($kitchen_type);
+        $type = $this->kitchen_type->selectKitchenType($kitchen_type);
         return $type;  
     }
 
     public function determineFavorite(int $dish_id, int $user_id) {
-        $dish_infos = new DishInfo($this->connection);
-        $dish_infos = $dish_infos->selectDishInfo($dish_id, "F");
+        $dish_info = $this->dish_info->selectDishInfo($dish_id, "F");
 
-        foreach ($dish_infos as $dish_info) {
-            if ($dish_info["user_id"] == $user_id) {
+        foreach ($dish_info as $info) {
+            if ($info["user_id"] == $user_id) {
                 return true;
             } 
         }
