@@ -1,55 +1,73 @@
 <?php
+//// Allereerst zorgen dat de "Autoloader" uit vendor opgenomen wordt:
+require_once("./vendor/autoload.php");
 
-require_once("lib/database.php");
-require_once("lib/ingredient.php");
-require_once("lib/user.php");
-require_once("lib/kitchen_type.php");
-require_once("lib/recipe_line.php");
-require_once("lib/dish_info.php");
-require_once("lib/recipe.php");
-require_once("lib/groceries.php");
+/// Twig koppelen:
+$loader = new \Twig\Loader\FilesystemLoader("./templates");
+/// VOOR PRODUCTIE:
+/// $twig = new \Twig\Environment($loader), ["cache" => "./cache/cc"]);
+
+/// VOOR DEVELOPMENT:
+$twig = new \Twig\Environment($loader, ["debug" => true ]);
+$twig->addExtension(new \Twig\Extension\DebugExtension());
+
+/******************************/
+
+/// Next step, iets met je data doen. Ophalen of zo
 require_once("lib/add_groceries.php");
+require_once("lib/database.php");
+require_once("lib/database.php");
+require_once("lib/database.php");
+require_once("lib/database.php");
 
-/// INIT
-// Dependency injection toegevoegd
+require_once("lib/recipe.php");
+
 $db = new database();
-$ingredient_class = new Ingredient($db->getConnection());
-$user_class = new User($db->getConnection());
-$kitchen_type_class = new KitchenType($db->getConnection());
-$recipe_line_class = new RecipeLine($db->getConnection(), $ingredient_class);
-$dish_info_class = new DishInfo($db->getConnection(), $user_class);
-$recipe = new Recipe($db->getConnection(), $recipe_line_class, $user_class, $dish_info_class, $kitchen_type_class);
-$groceries = new Groceries($db->getConnection());
+$connection = $db->getConnection();
 
-$recipe = $recipe->selectRecipe(1);
+$user = new User($connection);
+$dish_info = new DishInfo($connection, $user);
+$ingredient = new Ingredient($connection);
+$kitchen_type = new KitchenType($connection);
+$recipe_line = new RecipeLine($connection, $ingredient);
 
-$add_groceries = new AddGroceries($recipe_line_class, $groceries);
-
-$add_groceries = $add_groceries->addGroceries(1, 1);
-$groceries = $groceries->selectGroceries(1);
-
-// $recipe_user = $recipe->selectUser(1);
-// $recipe_line = $recipe->selectRecipeLine(1);
-// $recipe_price = $recipe->calcPrice(1);
-// $recipe_cal = $recipe->calcCalories(1);
-// $recipe_rating = $recipe->selectRating(1);
-// $recipe_steps = $recipe->selectSteps(1);
-// $recipe_remarks = $recipe->selectRemarks(1);
-// $recipe_kitchen = $recipe->selectKitchen(1);
-// $recipe_type = $recipe->selectType(4);
-// $recipe_favorite = $recipe->determineFavorite(1, 1);
+$recipe = new Recipe($connection, $recipe_line, $user, $dish_info, $kitchen_type);
 
 
-// var_dump($recipe_user);
-var_dump($groceries);
-// echo "<br> ----- <br>";
-// var_dump($recipe_line);
-// echo "<br> recipe price: $recipe_price <br>";
-// echo "recipe calories: $recipe_cal <br>";
-// echo "recipe rating: $recipe_rating <br>";
-// var_dump($recipe_steps);
-// echo "<br>";
-// var_dump($recipe_remarks);
-// var_dump($recipe_kitchen);
-// var_dump($recipe_type);
-// var_dump($recipe_favorite);
+/*
+URL:
+http://localhost/index.php?gerecht_id=4&action=detail
+*/
+
+$recipe_id = isset($_GET["recipe_id"]) ? $_GET["recipe_id"] : "";
+$action = isset($_GET["action"]) ? $_GET["action"] : "homepage";
+
+
+switch($action) {
+
+        case "homepage": {
+            $data = $recipe->selectRecipe();
+            $template = 'homepage.html.twig';
+            $title = "homepage";
+            break;
+        }
+
+        case "detail": {
+            $data = $recipe->selectRecipe($recipe_id);
+            $template = 'detail.html.twig';
+            $title = "detail pagina";
+            break;
+        }
+
+        /// etc
+
+}
+
+
+/// Onderstaande code schrijf je idealiter in een layout klasse of iets dergelijks
+/// Juiste template laden, in dit geval "homepage"
+$template = $twig->load($template);
+
+
+/// En tonen die handel!
+echo $template->render(["title" => $title, "data" => $data]);

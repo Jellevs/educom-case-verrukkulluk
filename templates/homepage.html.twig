@@ -2,47 +2,71 @@
 {% extends "main.html.twig" %}
 
 {% block header %}
-<img src="assets/img/logo-v2.png"/>
+<div class="header">
+    <img src="assets/img/logo-v2.png"/>
+</div>
 {% endblock %}
 
 
 {# nu de block content op in de main pagina vullen #}
 {% block content %}
+<div class="body">
     {# Dit is commentaar #}
 
-    {# Print #}
-    <h1>Heading #1</h1>
-    <h2>Heading #2</h2>
-    <h3>Heading #3 t/m 5</h3>
 
-    <h4>Dit is de template {{  title }}</h4>
+    {# Loop #}
+    <div class="row">
+        {% for recipe in data %}
+            <div class="col-md-6">
+                <div class="recipe-box">
+                    
+                    <img src="assets/img/dishes/{{ recipe.image }}" class="recipe-image">
 
-{# Loop #}
-    <ul>
-    {% for record in data %}
-        <li>
-            <img src="{{ record.foto }}" style="width: 100px; heigfht: 100px;">
 
-            {{ record.title }}
-            {# sub-loop #}
-            <ul>
-                {% for ingr in record.ingredienten %}
-                    <li>
-                        <span {% if ingr.id < 2 %}style='color: #F00'{% endif %}>{{  ingr.naam }}</span>
+                    <div class="recipe-text">
+                        <div class="recipe-text-header">
+                            <h3>{{ recipe.title }}</h3>
 
-                        {# if #}
-                        {%  if ingr.id == 3 %}
-                            <strong>Dit is ID 3!</strong>
-                        {%  endif  %}
-                    </li>
-                {% endfor %}
-            </ul>
-        </li>
-    {% endfor %}
-    <ul>
+                            {% for i in 1..5 %}
+                                {% if i <= recipe.rating %}
+                                    <i class="fas fa-star"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+
+                        </div>
+
+                            {{ recipe.short_description }}
+
+                        <div class="recipe-text-header">
+                            <i class="fas fa-users"></i>4
+                            <i class="fas fa-euro-sign"></i>{{ recipe.price }}
+                            <i class="fas fa-fire"></i>{{ recipe.calories }}
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+
+        {%  endfor %}
+
+
+
+    </div>
+
+
      {# Dump #}
-       <pre>
+       {# <pre>
         {{ dump(data) }}
-       </pre>
+       </pre> #}
 
 {% endblock %}
+
+{% block footer %}
+
+<h1> footer </h1>
+
+{% endblock %}
+
