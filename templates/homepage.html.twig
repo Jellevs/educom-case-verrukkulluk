@@ -25,24 +25,29 @@
 
                     <div class="recipe-text">
                         <div class="recipe-text-header">
-                            <h3>{{ recipe.title }}</h3>
-
-                            {% for i in 1..5 %}
-                                {% if i <= recipe.rating %}
-                                    <i class="fas fa-star"></i>
-                                {% else %}
-                                    <i class="far fa-star"></i>
-                                {% endif %}
-                            {% endfor %}
-
+                                <h3>{{ recipe.title }}</h3>
+                            <div>
+                                {% for i in 1..5 %}
+                                    {% if i <= recipe.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
                         </div>
 
                             {{ recipe.short_description }}
 
                         <div class="recipe-text-header">
-                            <i class="fas fa-users"></i>4
-                            <i class="fas fa-euro-sign"></i>{{ recipe.price }}
-                            <i class="fas fa-fire"></i>{{ recipe.calories }}
+
+                            <a href="index.php?action=detail&recipe_id={{ recipe.id }}" class="btn btn-smullen"><h3>Smullen!</h3></a>
+                            
+                            <div>
+                                <i class="fas fa-users"></i>4
+                                <i class="fas fa-euro-sign"></i>{{ recipe.price }}
+                                <i class="fas fa-fire"></i>{{ recipe.calories }}
+                            </div>
                         </div>
                         
 
@@ -58,9 +63,9 @@
 
 
      {# Dump #}
-       {# <pre>
+       <pre>
         {{ dump(data) }}
-       </pre> #}
+       </pre>
 
 {% endblock %}
 

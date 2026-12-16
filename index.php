@@ -30,6 +30,8 @@ $dish_info = new DishInfo($connection, $user);
 $ingredient = new Ingredient($connection);
 $kitchen_type = new KitchenType($connection);
 $recipe_line = new RecipeLine($connection, $ingredient);
+$groceries = new Groceries($connection);
+$add_groceries = new AddGroceries($recipe_line, $groceries);
 
 $recipe = new Recipe($connection, $recipe_line, $user, $dish_info, $kitchen_type);
 
@@ -41,6 +43,7 @@ http://localhost/index.php?gerecht_id=4&action=detail
 
 $recipe_id = isset($_GET["recipe_id"]) ? $_GET["recipe_id"] : "";
 $action = isset($_GET["action"]) ? $_GET["action"] : "homepage";
+$user_id = 1;
 
 
 switch($action) {
@@ -57,6 +60,22 @@ switch($action) {
             $template = 'detail.html.twig';
             $title = "detail pagina";
             break;
+        }
+
+        case "add_favorite": {
+            $dish_info->addFavorite($recipe_id, $user_id);
+            exit;
+        }
+
+        case "delete_favorite": {
+            $dish_info->deleteFavorite($recipe_id, $user_id);
+            exit;
+        }
+
+        case "add_to_list": {
+            $add_groceries->addGroceries($recipe_id, $user_id);
+            header("Location: index.php?action=detail&recipe_id=$recipe_id");
+            exit;
         }
 
         /// etc

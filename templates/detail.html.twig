@@ -1,5 +1,153 @@
 {% extends "main.html.twig" %}
 
 {% block header %}
-<h1>Hallo Bram</h1>
+
+<div class="header" style="background-image: url('assets/img/dishes/{{ data[0].image }}');">
+    <img src="assets/img/logo-v2.png"/>
+</div>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="row recipe-detail-box">
+
+    <div class="col-md-6 recipe-img-col">
+
+        <img src="assets/img/dishes/{{ data[0].image }}" class="detail-recipe-img"/>
+
+    </div>
+
+
+    <div class="col-md-6 detail-text">
+
+        <div>
+            <i class="fas fa-users"></i>4
+            <i class="fas fa-euro-sign"> </i>{{ data[0].price }}
+            <i class="fas fa-fire"></i>{{ data[0].calories }}
+        </div>
+
+        <div class="recipe-text-header">
+                <h1>{{ data[0].title }}</h1>
+            <div>
+                {% for i in 1..5 %}
+                    {% if i <= data[0].rating %}
+                        <i class="fas fa-star"></i>
+                    {% else %}
+                        <i class="far fa-star"></i>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+
+
+        <div class="recipe-text-header">
+            <div class="detail-label">
+                <h3>Keuken</h3>{{ data[0].kitchen.description }}
+            </div>
+            <div class="detail-label">
+                <h3>Type</h3>{{ data[0].type.description }}
+            </div>
+        </div>
+
+
+        <div>
+
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+                {{ data[0].long_description }}
+        </div>
+
+        <div class="recipe-text-header">
+            <a href="index.php?action=add_to_list&recipe_id={{ data[0].id }}" class="btn btn-smullen"><h3>Op lijst</h3></a>
+            <button type="button" class="btn-fav" aria-label="Toevoegen aan favorieten">
+                <i class="far fa-heart" aria-hidden="true"></i>
+            </button>
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div>
+            <button id="btn-ingredients" class="btn"><h3>Ingredienten</h3></button>
+            <button id="btn-steps" class="btn"><h3>Bereidingswijze</h3></button>
+            <button id="btn-remarks" class="btn"><h3>Opmerkingen</h3></button>
+
+        </div>
+        <div class="tab-panel" id="ingredients">
+            <ul>
+            {% for line in data[0].recipe_line %}
+                <li class="detail-label">
+                    <img src="assets/img/dishes/{{data[0].image }}" class="ingredient-img"/>
+
+                    {{ line.ingredient.name }}
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <div class="tab-panel" id="steps">
+            <ol>
+            {% for line in data[0].steps %}
+                <li>{{ line }}</li>
+            {% endfor %}
+            </ol>
+        </div>
+
+        <div class="tab-panel" id="remarks">
+            <ul>
+            {% for line in data[0].remarks %}
+                <li>{{ line.text }} {{ line.user.user_name }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $("#steps, #remarks").hide();
+
+        $("#btn-steps").click(function() {
+            $(".tab-panel").hide();
+            $("#steps").show();
+        });
+        
+        $("#btn-ingredients").click(function() {
+            $(".tab-panel").hide();
+            $("#ingredients").show();
+        });
+
+        $("#btn-remarks").click(function() {
+            $(".tab-panel").hide();
+            $("#remarks").show();
+        });
+
+    });
+
+
+</script>
+
+
 {% endblock %}
