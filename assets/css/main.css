@@ -59,6 +59,13 @@ html, body {
 .header {
     height: 400px;
     margin-bottom: 50px;
+
+}
+
+.header-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .body {

@@ -45,11 +45,14 @@ $recipe_id = isset($_GET["recipe_id"]) ? $_GET["recipe_id"] : "";
 $action = isset($_GET["action"]) ? $_GET["action"] : "homepage";
 $user_id = 1;
 
+$filter = isset($_GET["filter"]) ? $_GET["filter"] : "";
+
 
 switch($action) {
 
         case "homepage": {
             $data = $recipe->selectRecipe();
+            
             $template = 'homepage.html.twig';
             $title = "homepage";
             break;
@@ -60,6 +63,13 @@ switch($action) {
             $template = 'detail.html.twig';
             $title = "detail pagina";
             break;
+        }
+
+        case "search": {
+            $data = $recipe->selectRecipe(null, null, $filter);
+            $template = $twig->load("recipe_cards.html.twig");
+            echo $template->render(["data" => $data]);
+            exit;
         }
 
         case "add_favorite": {

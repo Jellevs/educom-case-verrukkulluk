@@ -1,71 +1,61 @@
 {# Opnemen van de "Main" file #}
 {% extends "main.html.twig" %}
 
+
 {% block header %}
-<div class="header">
-    <img src="assets/img/logo-v2.png"/>
+
+
+
+
+<div class="header" style="background-image: url('assets/img/homescreen_img.gif');">
+    <div class="header-text">
+        <img src="assets/img/logo-v2.png"/>
+
+
+
+        <form method="GET" action="index.php">
+            <input type="text" id="search" name="filter" placeholder="Search...">
+        </form>
+    </div>
 </div>
+
+
+
 {% endblock %}
 
 
 {# nu de block content op in de main pagina vullen #}
 {% block content %}
+
+<script>
+
+$("#search").on("input", function () {
+    $.ajax({
+        url: "index.php",
+        method: "GET",
+        data: { action: "search", filter: $(this).val() },
+        success: function (result) {
+            $("#recipe-list").html(result);
+        }
+    });
+});
+
+
+</script>
+
+
 <div class="body">
     {# Dit is commentaar #}
 
 
-    {# Loop #}
-    <div class="row">
-        {% for recipe in data %}
-            <div class="col-md-6">
-                <div class="recipe-box">
-                    
-                    <img src="assets/img/dishes/{{ recipe.image }}" class="recipe-image">
-
-
-                    <div class="recipe-text">
-                        <div class="recipe-text-header">
-                                <h3>{{ recipe.title }}</h3>
-                            <div>
-                                {% for i in 1..5 %}
-                                    {% if i <= recipe.rating %}
-                                        <i class="fas fa-star"></i>
-                                    {% else %}
-                                        <i class="far fa-star"></i>
-                                    {% endif %}
-                                {% endfor %}
-                            </div>
-                        </div>
-
-                            {{ recipe.short_description }}
-
-                        <div class="recipe-text-header">
-
-                            <a href="index.php?action=detail&recipe_id={{ recipe.id }}" class="btn btn-smullen"><h3>Smullen!</h3></a>
-                            
-                            <div>
-                                <i class="fas fa-users"></i>4
-                                <i class="fas fa-euro-sign"></i>{{ recipe.price }}
-                                <i class="fas fa-fire"></i>{{ recipe.calories }}
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-            </div>
-
-        {%  endfor %}
-
-
-
+    <div id="recipe-list">
+        {% include "recipe_cards.html.twig" %}
     </div>
 
-
      {# Dump #}
-       <pre>
+       {# <pre>
         {{ dump(data) }}
-       </pre>
+       </pre> #}
 
 {% endblock %}
 

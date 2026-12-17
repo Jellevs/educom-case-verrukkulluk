@@ -26,11 +26,19 @@ class Recipe {
         $this->kitchen_type = $kitchen_type;
     }
 
-    public function selectRecipe(int $dish_id = null, int $user_id = null) {
+    public function selectRecipe(int $dish_id = null, int $user_id = null, string $filter = "") {
         $sql = "select * from dish";
 
-        if ($dish_id != null) {
+        if ($filter && $dish_id == null) {
+            $sql.= " where title like '%$filter%'";
+        }
+
+        if ($dish_id && $filter == null) {
             $sql .= " where id = $dish_id";
+        }
+
+        if ($dish_id && $filter) {
+            $sql .= " where id = $dish_id and title like '%$filter%'";
         }
 
         $result = mysqli_query($this->connection, $sql);
